@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Respuestas con fuente · Revisión de soporte</title>
+  <meta name="description" content="Compara la versión del manual con la de un pedido, verifica la cita y decide qué casos requieren atención personal.">
+  <link rel="stylesheet" href="desk.css">
+  <script type="module" src="ui.js"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a href="#main" id="brand"><svg width="29" height="29" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h19a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H15l-7 5v-7a8 8 0 0 1-4-7V8a3 3 0 0 1 3-3Z" fill="currentColor"/><path fill="none" stroke="#fcf8f3" stroke-width="2.6" d="M11 14h16M11 20h16M11 26h8"/></svg><span data-es="Respuestas con fuente" data-en="Replies with evidence">Respuestas con fuente</span></a>
+    <nav><a href="#learn" data-es="Resultados" data-en="Results">Resultados</a><button id="lang" class="quiet">English</button></nav>
+  </div></header>
+  <main id="main">
+    <div class="eyebrow"><b></b> <span data-en="Practice desk  /  Order support" data-es="Mesa de práctica  /  Soporte de pedidos">Mesa de práctica</span></div>
+    <h1 data-es="¿Qué dice el manual?" data-en="What does the guide say?">¿Qué dice el manual?</h1>
+    <p class="intro" data-es="Prueba con otra versión o altera una cita de la IA. Todos los casos son ficticios y ningún mensaje sale de esta página." data-en="Try another version or change an AI quote. All cases are fictional. No messages leave this page."></p>
+    <div class="workspace">
+      <aside>
+        <div class="sect"><h2 data-es="Consultas" data-en="Inbox"></h2><span id="amount">72</span></div>
+        <div class="filters"><label for="filter" class="sr" data-es="Filtrar consultas" data-en="Filter tickets"></label><select id="filter"></select></div>
+        <div id="queue"></div>
+      </aside>
+      <article>
+        <div class="sect"><h2 id="case"></h2><span class="small" id="collection"></span></div>
+        <div class="body">
+          <div class="line"><h3 data-es="Mensaje recibido" data-en="Incoming message"></h3><span id="tone"></span></div>
+          <blockquote id="message"></blockquote>
+          <div class="line formrow"><label for="edition" data-es="Versión del usuario" data-en="User version"></label><select id="edition"></select></div>
+          <div id="sourceBox"><div class="line"><span class="small" data-es="Manual del producto" data-en="Product guide"></span><code id="ref"></code></div><strong id="sourceTitle"></strong><p id="source"></p><p class="tiny" id="rank"></p></div>
+          <p id="noSource"></p>
+          <details><summary data-es="Modificar la pregunta" data-en="Edit question"></summary>
+            <label for="custom" data-es="Usa solo texto ficticio en el idioma de la consulta." data-en="Only use fictional text in this ticket’s language."></label>
+            <textarea id="custom" rows="3" maxlength="500" spellcheck="false" autocomplete="off"></textarea>
+            <button id="try" data-es="Probar reglas locales" data-en="Test local rules"></button>
+          </details>
+        </div>
+      </article>
+      <section class="out">
+        <div class="sect"><h2 data-es="Revisión" data-en="Review"></h2><div class="mark" aria-hidden="true">✓</div></div>
+        <div class="body">
+          <div class="line"><h3 data-es="Selección de la IA" data-en="AI selection"></h3><code id="ai"></code></div>
+          <p id="compare"></p>
+          <button id="tamper" class="quiet"></button>
+          <div aria-live="polite" aria-atomic="true">
+            <div id="verdict"></div>
+            <p id="reply"></p>
+          </div>
+          <div class="actions"><button id="ok" data-es="Marcar revisado" data-en="Mark reviewed"></button><button class="quiet" id="escalate" data-es="Escalar" data-en="Escalate"></button></div>
+          <p role="status" id="status"></p>
+          <button id="reset" data-es="↺  Restablecer el caso" data-en="↺  Reset ticket"></button>
+        </div>
+      </section>
+    </div>
+    <section id="learn">
+      <h2 data-es="Lo que se perdió al filtrar" data-en="The cost of filtering"></h2>
+      <p data-es="El segundo lote contiene 24 consultas. El manual podía resolver 14. Estas son las mediciones previas a las correcciones." data-en="The second set has 24 tickets. The guide could answer 14. The table shows results before the fixes."></p>
+      <div class="table"><table><thead><tr><th data-es="Método" data-en="Method"></th><th data-es="Aciertos" data-en="Correct"></th><th data-es="Errores" data-en="Wrong"></th><th data-es="Omisiones" data-en="Missed"></th><th data-es="Frenos útiles" data-en="Good stops"></th></tr></thead><tbody id="metrics"></tbody></table></div>
+      <p data-es="En T18 había dos solicitudes y en T20 se pedía un borrado definitivo. Ajusté las reglas para detener esos casos. Una cita idéntica todavía puede responder a otra pregunta. Revisa siempre el contexto." data-en="T18 included two requests and T20 asked for permanent deletion. I adjusted the rules to hold both. An exact quote can still answer the wrong question. Always check the context."></p>
+      <p data-es="La IA eligió artículos en una prueba previa. Las citas se copiaron de la guía según su elección. Editar una pregunta activa solo las reglas locales. Las acciones de revisión se borran al cambiar el caso." data-en="AI selected articles in a previous run. Quotes were copied from the guide based on those selections. Edited questions use local rules only. Review actions reset on a change of ticket."></p>
+    </section>
+    <footer><span data-es="Guía ficticia · 8 temas · 2 versiones" data-en="Fictional guide · 8 topics · 2 versions"></span><a href="#main" data-es="Volver arriba ↑" data-en="Back to top ↑"></a></footer>
+  </main>
+  <noscript>Activa JavaScript para probar los casos. Enable JavaScript to try the examples.</noscript>
+</body>
+</html>
