@@ -11,7 +11,7 @@
 1. Abre C01. La persona lleva tiempo intentando descargar un historial. El caso indica v2. Comprueba la ruta en el manual y la diferencia entre pedidos y filas.
 2. Pulsa **Simular cita alterada**. El plazo de 31 días cambia a 999. El borrador queda bloqueado aunque el identificador del artículo siga siendo válido.
 3. Recupera la cita y cambia a v1. El límite es 500. La prueba de IA ya no corresponde a esta entrada y el panel pasa a reglas locales.
-4. En el filtro «Prueba» abre T18. La persona necesita descargar pedidos y detener el resumen diario. Una única guía deja trabajo pendiente. T20 ilustra un cambio irreversible.
+4. En el filtro «Prueba» abre T18. La persona necesita descargar pedidos y detener el resumen diario. Borra «Also,» sin quitar la primera pregunta y vuelve a probar. Aunque el sistema reconoce el resumen, sigue sin poder explicar cómo descargar el archivo. T20 ilustra un cambio irreversible.
 5. En T12 observa qué pasa con «etiqetas». Corrige esa palabra a «etiquetas» y pulsa **Probar reglas locales**. El panel ya muestra `labels-v1` en la posición 1. Antes de corregir el texto, la regla de vocabulario no dejaba ver la fuente.
 
 No hay botón de envío. Puedes usar ejemplos ficticios y anotar una revisión en memoria. El navegador no guarda las consultas entre sesiones. **Nunca pegues datos reales.**
@@ -31,15 +31,22 @@ De las 14 preguntas resolubles, el artículo esperado apareció 13 veces en prim
 
 Corregí el tratamiento de T18 y T20 después de medir. Conservo [el motor inicial](docs/engine.js) separado de [las reglas revisadas](docs/desk.js). Entre los 72 casos, la versión de revisión habilitó 33 borradores con cita. Comprobé que las 2,899 eliminaciones de un carácter y las 495 sustituciones por otro artículo bloquearon el borrador. Eso solo demuestra que la comparación literal detecta esos cambios.
 
+## ¿Qué ocurre si cambia una palabra?
+
+Combiné 36 consultas con una pregunta final en **146 pares** del mismo idioma y edición. En 130 hacían falta dos artículos. Si omitía «Además» o «Also», la primera corrección aún mostraba 14 borradores parciales. Al exigir que cada pregunta se vincule a la misma guía, retuve los 130 para revisión humana. De los 16 pares que requerían una sola guía, recuperé 12 con o sin conector. Antes recuperaba 13 sin conector y ninguno con él. La revisión extra de un caso resoluble es un costo de la decisión.
+
+Este ensayo reutiliza entradas conocidas. El [método](EVALUATION.md) incluye límites y contraejemplos. El comando `node coverage.js --rows` muestra cada combinación.
+
 ## Ejecutar en local
 
 Requiere Node.js 22 o superior para las pruebas. No usa paquetes externos ni credenciales. Desde la carpeta del proyecto ejecuta los comandos siguientes.
 
 ```sh
-node --test test/engine.test.js
+node --test test/*.test.js
 node cli.js score
 node cli.js case T20
 node stress.js
+node coverage.js
 python -m http.server 8080 --bind 127.0.0.1 --directory docs
 ```
 
@@ -56,4 +63,4 @@ Visita `http://127.0.0.1:8080/`. Para el taller en inglés usa `?lang=en&case=T1
 
 ## English
 
-I built an offline, bilingual support review desk with two product versions. Try a stale source, an edited quote or a two-part request. I kept the model’s article choices, an independently prepared synthetic challenge and the original failures so other people can rerun the comparison. The pages use local logic when you edit a ticket. No message is sent. See the [shift playbook](PLAYBOOK.md) for a public reply, a private handoff and a short quality review.
+I built an offline, bilingual support review desk with two product versions. Try a stale source, an edited quote or a two-part request. I kept the model’s article choices, an independently prepared synthetic challenge and the original failures so other people can rerun the comparison. The pages use local logic when you edit a ticket. The first fix missed 14 of 130 requests needing two articles when a connector was omitted. The next rule flagged all 130 on these reused examples and held 4 of 16 same-article pairs for a person. Try `node coverage.js`. No message is sent. See the [shift playbook](PLAYBOOK.md) for a public reply, a private handoff and a short quality review.
