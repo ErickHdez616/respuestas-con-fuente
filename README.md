@@ -12,7 +12,7 @@
 2. Pulsa **Simular cita alterada**. El plazo de 31 días cambia a 999. El borrador queda bloqueado aunque el identificador del artículo siga siendo válido.
 3. Recupera la cita y cambia a v1. El límite es 500. La prueba de IA ya no corresponde a esta entrada y el panel pasa a reglas locales.
 4. En el filtro «Prueba» abre T18. La persona necesita descargar pedidos y detener el resumen diario. Una única guía deja trabajo pendiente. T20 ilustra un cambio irreversible.
-5. En T12, lee el error de escritura. El buscador ordena bien las fuentes, pero una regla estrecha puede perder una respuesta útil. Decide qué debería revisar el equipo.
+5. En T12 observa qué pasa con «etiqetas». Corrige esa palabra a «etiquetas» y pulsa **Probar reglas locales**. El panel ya muestra `labels-v1` en la posición 1. Antes de corregir el texto, la regla de vocabulario no dejaba ver la fuente.
 
 No hay botón de envío. Puedes usar ejemplos ficticios y anotar una revisión en memoria. El navegador no guarda las consultas entre sesiones. **Nunca pegues datos reales.**
 
