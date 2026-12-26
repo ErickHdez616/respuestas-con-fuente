@@ -24,7 +24,7 @@ const labels=()=>({
  article:L('La selección de la IA difiere de la fuente local. Compara ambas antes de preparar un mensaje.','The AI selection differs from the local source. Compare both before drafting.'),
  quote:L('El texto propuesto difiere del manual. La cita queda bloqueada para evitar publicar un dato cambiado.','The proposed text differs from the guide. The quote is blocked to avoid publishing an altered fact.'),
  topic:L('Falta un tema claro. Pide el paso exacto que se intenta realizar.','The topic is unclear. Ask what step the customer is trying to complete.'),
- input:L('Escribe una consulta de práctica de hasta 500 caracteres.','Write a practice question of up to 500 characters.'),
+ input:L('Escribe una consulta de hasta 500 caracteres.','Write a question of up to 500 characters.'),
  source:L('No se encontró una fuente con esa versión e idioma.','No source matches this language and version.')
 })
 function options(id,values,selected){
@@ -41,7 +41,7 @@ function list(){
   btn.dataset.id=t.id
   btn.setAttribute('aria-pressed',String(chosen.id===t.id))
   top.className='rowtop'
-  top.textContent=t.id+'   /   '+t.lang.toUpperCase()+'   /   '+(t.edition?'v'+t.edition:'—')
+  top.textContent=t.id+'   /   '+t.lang.toUpperCase()+'   /   '+(t.edition?'Original v'+t.edition:'—')
   msg.textContent=t.message
   msg.lang=t.lang
   btn.append(top,msg)
@@ -76,7 +76,7 @@ function render(){
  const can=decision.route==='draft'
  const tone=toneOf(ticket.message)
  set('case',L('Caso ','Ticket ')+ticket.id+' · '+ticket.lang.toUpperCase())
- set('collection',ticket.id[0]==='T'?L('Prueba','Test set'):L('Desarrollo','Development'))
+ set('collection',ticket.id[0]==='T'?L('Lote 2','Batch 2'):L('Lote 1','Batch 1'))
  set('tone',tone==='time'?L('Urgencia','Time pressure'):tone==='empathy'?L('Frustración','Frustration'):L('Sin señal','No signal'))
  $('message').lang=ticket.lang
  set('message',ticket.message)
@@ -91,26 +91,28 @@ function render(){
   $('source').lang=$('sourceTitle').lang=ticket.lang
   set('rank',local.rank?L('Posición en la búsqueda textual · ','Lexical search rank · ')+local.rank:L('Tema detectado por reglas de vocabulario.','Topic identified by vocabulary rules.'))
  }
- set('ai',suggestion?.article??(same?L('Se abstuvo','Abstained'):L('Sin prueba','No run')))
+ set('ai',suggestion?.article??(same?L('Se abstuvo','Abstained'):L('Texto editado','Edited text')))
  const match=suggestion?.article&&suggestion?.quote===local.citation&&suggestion?.article===local.article
- set('compare',!same?L('Cambiaste el ejemplo. Solo se aplican reglas locales.','You changed this example. Only local rules apply.'):!suggestion?.article?L('En la prueba no se eligió una respuesta.','No answer was selected in the recorded run.'):altered?suggestion.quote:match?L('El artículo y la cita guardada coinciden con la versión elegida.','The saved article and quote match the selected version.'):L('La guía elegida no pasó todos los filtros.','The guide selected did not pass all checks.'))
+ set('compare',!same?L('Texto editado. El manual se consulta con reglas locales.','Edited text. Only local rules apply.'):!suggestion?.article?L('La IA dejó la consulta sin artículo.','No answer was selected in the recorded run.'):altered?suggestion.quote:match?L('El artículo y la cita guardada coinciden con la versión elegida.','The saved article and quote match the selected version.'):L('La guía elegida no pasó todos los filtros.','The guide selected did not pass all checks.'))
  $('tamper').hidden=!same||!local.article||!suggestion?.article
- set('tamper',altered?L('Recuperar cita','Restore quote'):L('Simular cita alterada','Test altered quote'))
+ set('tamper',altered?L('Recuperar cita','Restore quote'):L('Alterar la cita','Change quote'))
  set('verdict',can?L('Borrador para revisar','Draft for review'):decision.route==='clarify'?L('Pedir aclaración','Ask for details'):L('Revisión personal','Human review'))
  $('verdict').classList.toggle('halt',!can)
  $('reply').lang=can?ticket.lang:document.documentElement.lang
  set('reply',can?draft(decision):labels()[decision.reason]??labels().scope)
  $('ok').hidden=!can
  $('ok').disabled=$('escalate').disabled=false
- set('status',L('Práctica local. No se envía ni se guarda.','Local exercise. Nothing is sent or saved.'))
+ set('mark',can?L('Por revisar','Pending'):L('En espera','On hold'))
+ set('status',can?L('Revisa el texto antes de marcarlo.','Read the draft before marking it reviewed.'):L('Se requiere intervención personal.','A reviewer must take over.'))
 }
 function display(){
+ openPage(bookVersion)
  document.documentElement.lang=en?'en':'es'
  document.title=L('Respuestas con fuente · Soporte','Replies with evidence · Support')
  document.querySelectorAll('[data-es]').forEach(el=>{el.textContent=el.dataset[en?'en':'es']})
  set('lang',L('English','Español'))
  $('lang').lang=en?'es':'en'
- options('filter',[['es','Español'],['en','English'],['T',L('Prueba · 24','Test set · 24')],['C',L('Desarrollo · 48','Development · 48')],['all',L('Todos','All tickets')]],category)
+ options('filter',[['es','Español'],['en','English'],['T',L('Lote 2 · 24','Batch 2 · 24')],['C',L('Lote 1 · 48','Batch 1 · 48')],['all',L('Todos','All tickets')]],category)
  list()
  const names={literalEdition:L('Búsqueda por versión','Search by version'),rules:L('Reglas','Rules'),savedAI:L('IA guardada','Recorded AI'),agreement:L('IA y reglas coinciden','AI and rules agree')}
  $('metrics').replaceChildren(...Object.entries(measured).map(([k,nums])=>{
@@ -132,9 +134,43 @@ $('reset').onclick=()=>select(chosen)
 $('tamper').onclick=()=>{altered=!altered;render()}
 for(const id of ['ok','escalate'])$(id).onclick=()=>{
  const r=record(decision,id==='ok'?'checked':'escalate')
- set('status',r.review==='checked'?L('Marcado como revisado en esta vista. Sin envío.','Reviewed in this view. Nothing was sent.'):L('Derivación simulada. No se contactó a nadie.','Simulated handoff. No one was contacted.'))
+ set('mark',r.review==='checked'?L('Revisado','Reviewed'):L('Por derivar','Needs handoff'))
+ set('status',r.review==='checked'?L('Revisión marcada. El borrador queda sin enviar.','Reviewed. This draft remains unsent.'):L('Pendiente de derivar. El caso conserva la cita y la versión.','Marked for handoff. The source and edition stay with the ticket.'))
  $('ok').disabled=$('escalate').disabled=true
 }
 $('custom').value=chosen.message
 $('custom').lang=chosen.lang
+let bookVersion=chosen.edition===1?1:2
+const pages=[...document.querySelectorAll('[data-page]')]
+const direct=cases.some(c=>c.id===url.searchParams.get('case'))
+$('counterbook').hidden=direct
+if(direct){
+ const subtitle=$('main').querySelector('.edition h2')
+ const heading=document.createElement('h1')
+ heading.dataset.es=subtitle.dataset.es
+ heading.dataset.en=subtitle.dataset.en
+ subtitle.replaceWith(heading)
+}
+function openPage(version){
+ bookVersion=version
+ const lang=en?'en':'es'
+ const article=sources.find(s=>s.key==='report'&&s.edition===version)
+ const body=article.text[lang]
+ const text=body.match(/([0-9,]+) (filas|rows)/)
+ set('limit',text[1])
+ set('bookNote',L('filas por archivo','rows per file'))
+ $('counterbook').dataset.index=version
+ for(const p of pages)p.setAttribute('aria-pressed',String(+p.dataset.page===version))
+}
+for(const btn of pages)btn.onclick=()=>openPage(Number(btn.dataset.page))
+$('readFile').addEventListener('click',()=>{
+ const record=cases.find(c=>c.id===L('C01','C02'))
+ category=record.lang
+ $('filter').value=category
+ select(record)
+ ticket.edition=bookVersion
+ list()
+ render()
+ $('main').focus({preventScroll:true})
+})
 display()

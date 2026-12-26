@@ -1,6 +1,6 @@
-# Weekend handoff exercise
+# Weekend handoff
 
-I wrote this short exercise for an agent taking over a shared support queue. Everything in the queue is invented. Work in the [English desk](https://erickhdez616.github.io/respuestas-con-fuente/?lang=en).
+I prepared the tickets for a shared support queue with two manual versions. Work in the [English desk](https://erickhdez616.github.io/respuestas-con-fuente/?lang=en).
 
 ## A public comment needs a smaller answer
 
@@ -31,9 +31,9 @@ Skip the opening apology in a neutral how-to question. Do not infer a person’s
 
 ## Five-minute quality review
 
-1. Sample one accepted draft and one withheld case in each language. Confirm that the draft matches the right topic, edition and audience.
+1. Review one accepted draft and one withheld case in each language. Confirm that the draft matches the right topic, edition and audience.
 2. Flag unsupported promises, repeated confusion and requests for a human. Keep counts separate for each channel and language. Do not combine a public reaction with a resolved ticket.
-3. If a wrong version is being shown, stop that draft path and test the other edition before re-enabling it. Do not close a ticket just because a draft was reviewed.
-4. To test value on a permitted pilot, compare time to a reviewed answer and the share of reopened cases across comparable tickets. Keep the same definition of resolution. Count preparation and handoff time.
+3. If a wrong version is being shown, stop that draft path and check the other edition before re-enabling it. Do not close a ticket just because a draft was reviewed.
+4. With permission, compare time to a reviewed answer and the share of reopened cases across comparable tickets. Keep the same definition of resolution. Count preparation and handoff time.
 
-This is a rehearsal. I did not operate a live social account, resolve a customer incident or measure actual service time in this exercise.
+My measurements cover article selection and routing. Actual service time and ticket resolution remain unmeasured.

@@ -14,10 +14,33 @@
     <a href="#main" id="brand"><svg width="29" height="29" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h19a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H15l-7 5v-7a8 8 0 0 1-4-7V8a3 3 0 0 1 3-3Z" fill="currentColor"/><path fill="none" stroke="#fcf8f3" stroke-width="2.6" d="M11 14h16M11 20h16M11 26h8"/></svg><span data-es="Respuestas con fuente" data-en="Replies with evidence">Respuestas con fuente</span></a>
     <nav><a href="#learn" data-es="Resultados" data-en="Results">Resultados</a><button id="lang" class="quiet">English</button></nav>
   </div></header>
-  <main id="main">
-    <div class="eyebrow"><b></b> <span data-en="Practice desk  /  Order support" data-es="Mesa de práctica  /  Soporte de pedidos">Mesa de práctica</span></div>
-    <h1 data-es="¿Qué dice el manual?" data-en="What does the guide say?">¿Qué dice el manual?</h1>
-    <p class="intro" data-es="Prueba con otra versión o altera una cita de la IA. Todos los casos son ficticios y ningún mensaje sale de esta página." data-en="Try another version or change an AI quote. All cases are fictional. No messages leave this page."></p>
+<div id="counterbook" data-index="2">
+  <div class="binder">
+    <div class="endpaper">
+      <h1 data-es="¿Cuántas filas puedo exportar?" data-en="How many rows can I export?">¿Cuántas filas puedo exportar?</h1>
+      <div class="switchEdition" role="group" aria-label="Versión / Version">
+        <button type="button" data-page="1" aria-pressed="false" data-es="Versión 1" data-en="Version 1">Versión 1</button>
+        <button type="button" data-page="2" aria-pressed="true" data-es="Versión 2" data-en="Version 2">Versión 2</button>
+      </div>
+    </div>
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sheet">
+      <div class="screenprint" aria-hidden="true"></div>
+      <div class="folio" aria-live="polite" aria-atomic="true">
+        <label for="limit" data-es="Historial de pedidos · CSV" data-en="Order history · CSV">Historial de pedidos · CSV</label>
+        <output id="limit"></output>
+        <div class="marking" id="bookNote"></div>
+      </div>
+      <a id="readFile" href="#main"><span data-es="Ver la consulta" data-en="Read the ticket">Ver la consulta</span> <svg width="23" height="20" viewBox="0 0 23 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 10h20M13 2l8 8-8 8"/></svg></a>
+    </div>
+  </div>
+</div>  <main id="main" tabindex="-1">
+    <div class="edition"><div>
+      <div class="eyebrow"><span data-en="Order support  /  72 tickets" data-es="Soporte de pedidos  /  72 consultas">Soporte de pedidos</span></div>
+      <h2 data-es="Manual de pedidos" data-en="Order handbook">Manual de pedidos</h2>
+      <p class="intro" data-es="Una versión admite 500 filas por archivo y otra, 2,000. La respuesta cambia con el manual de quien pregunta." data-en="One version allows 500 rows per file. Another allows 2,000. The right answer depends on the customer’s edition."></p></div>
+
+    </div>
     <div class="workspace">
       <aside>
         <div class="sect"><h2 data-es="Consultas" data-en="Inbox"></h2><span id="amount">72</span></div>
@@ -33,14 +56,14 @@
           <div id="sourceBox"><div class="line"><span class="small" data-es="Manual del producto" data-en="Product guide"></span><code id="ref"></code></div><strong id="sourceTitle"></strong><p id="source"></p><p class="tiny" id="rank"></p></div>
           <p id="noSource"></p>
           <details><summary data-es="Modificar la pregunta" data-en="Edit question"></summary>
-            <label for="custom" data-es="Usa solo texto ficticio en el idioma de la consulta." data-en="Only use fictional text in this ticket’s language."></label>
+            <label for="custom" data-es="Consulta sin nombres ni datos de contacto. Máximo 500 caracteres." data-en="Leave out names and contact details. Up to 500 characters."></label>
             <textarea id="custom" rows="3" maxlength="500" spellcheck="false" autocomplete="off"></textarea>
-            <button id="try" data-es="Probar reglas locales" data-en="Test local rules"></button>
+            <button id="try" data-es="Buscar en el manual" data-en="Search handbook"></button>
           </details>
         </div>
       </article>
       <section class="out">
-        <div class="sect"><h2 data-es="Revisión" data-en="Review"></h2><div class="mark" aria-hidden="true">✓</div></div>
+        <div class="sect"><h2 data-es="Revisión" data-en="Review"></h2><div id="mark" class="mark"></div></div>
         <div class="body">
           <div class="line"><h3 data-es="Selección de la IA" data-en="AI selection"></h3><code id="ai"></code></div>
           <p id="compare"></p>
@@ -60,10 +83,10 @@
       <p data-es="El segundo lote contiene 24 consultas. El manual podía resolver 14. Estas son las mediciones previas a las correcciones." data-en="The second set has 24 tickets. The guide could answer 14. The table shows results before the fixes."></p>
       <div class="table"><table><thead><tr><th data-es="Método" data-en="Method"></th><th data-es="Aciertos" data-en="Correct"></th><th data-es="Errores" data-en="Wrong"></th><th data-es="Omisiones" data-en="Missed"></th><th data-es="Frenos útiles" data-en="Good stops"></th></tr></thead><tbody id="metrics"></tbody></table></div>
       <p data-es="En T18 había dos solicitudes y en T20 se pedía un borrado definitivo. Ajusté las reglas para detener esos casos. Una cita idéntica todavía puede responder a otra pregunta. Revisa siempre el contexto." data-en="T18 included two requests and T20 asked for permanent deletion. I adjusted the rules to hold both. An exact quote can still answer the wrong question. Always check the context."></p>
-      <p data-es="La IA eligió artículos en una prueba previa. Las citas se copiaron de la guía según su elección. Editar una pregunta activa solo las reglas locales. Las acciones de revisión se borran al cambiar el caso." data-en="AI selected articles in a previous run. Quotes were copied from the guide based on those selections. Edited questions use local rules only. Review actions reset on a change of ticket."></p>
+      <p data-es="Preparé estas 72 consultas con apoyo de IA. Guardé la selección del modelo y copié cada cita del artículo elegido. Al editar una pregunta, el buscador usa solo las reglas locales. La marca de revisión dura hasta cambiar de consulta." data-en="I wrote these 72 tickets with AI assistance, saved the model’s selections and copied the matching passages from the guide. Edited questions use local rules only. Review marks last until the next ticket."></p>
     </section>
-    <footer><span data-es="Guía ficticia · 8 temas · 2 versiones" data-en="Fictional guide · 8 topics · 2 versions"></span><a href="#main" data-es="Volver arriba ↑" data-en="Back to top ↑"></a></footer>
+    <footer><span data-es="Erick Hernández · 8 temas en 2 versiones" data-en="Erick Hernández · 8 topics in 2 editions"></span><a href="#main" data-es="Volver arriba ↑" data-en="Back to top ↑"></a></footer>
   </main>
-  <noscript>Activa JavaScript para probar los casos. Enable JavaScript to try the examples.</noscript>
+  <noscript>Activa JavaScript para revisar las consultas. Enable JavaScript to open the queue.</noscript>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /**
- * Local retrieval for a fictional order desk.
+ * Local retrieval for a bilingual order desk.
  * Safe to inspect offline. No ticket is posted, logged or persisted.
  */
 export const intents = Object.freeze({
